@@ -207,7 +207,7 @@ In a test environment use the ip of your machine e.g. 192.168.102.141 to access 
 192.168.102.141	elastic.arlas.k8s
 192.168.102.141	kibana.arlas.k8s
 192.168.102.141	site.arlas.k8s
-192.168.102.141	minio.arlas.k8s
+192.168.102.141	seaweedfs.arlas.k8s
 192.168.102.141	keycloak.arlas.k8s
 192.168.102.141	elastic.logs.arlas.k8s
 192.168.102.141	kibana.logs.arlas.k8s
