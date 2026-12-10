@@ -93,7 +93,7 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
       tmp_directory: /tmp
-    priority: 9
+    priority: 10
     enrichments:
       - OVERVIEW_COG
   -
@@ -104,7 +104,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_local: true
       build_overview_when_remote: true
-    priority: 9
+    priority: 11
     enrichments:
       - OVERVIEW_COG
   -
@@ -115,7 +115,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_local: true
       build_overview_when_remote: true
-    priority: 10
+    priority: 12
     enrichments:
       - OVERVIEW_COG
   -
@@ -126,7 +126,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 20
+    priority: 22
     enrichments:
       - OVERVIEW_COG
   -
@@ -159,7 +159,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 11
+    priority: 15
     enrichments:
       - OVERVIEW_COG
   -
@@ -170,9 +170,20 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 12
+    priority: 9
     enrichments: []
     # overview cog generation is disabled because the archive format is not supported by the cog drivers
+  -
+    name: iceye_stac
+    class_name: extensions.aproc.proc.ingest.drivers.impl.iceye_stac
+    assets_dir: /tmp/aproc/iceye_stac
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 13
+    enrichments:
+      - OVERVIEW_COG
   -
     name: iceye
     class_name: extensions.aproc.proc.ingest.drivers.impl.iceye
@@ -181,7 +192,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 13
+    priority: 14
     enrichments:
     
       - OVERVIEW_COG
@@ -193,7 +204,7 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
       tmp_directory: /tmp
-    priority: 14
+    priority: 16
     enrichments: []
     # overview cog generation is disabled because the archive format is not supported by the cog drivers
   -
@@ -204,7 +215,7 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
       tmp_directory: /tmp
-    priority: 15
+    priority: 17
     enrichments:
       - OVERVIEW_COG
   -
@@ -215,7 +226,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_local: true
       build_overview_when_remote: true
-    priority: 16
+    priority: 18
     enrichments: []
     # overview cog generation is disabled because the archive format is not supported by the cog drivers (no data asset)
   -
@@ -226,7 +237,7 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
       tmp_directory: $TMP_FOLDER|/tmp
-    priority: 17
+    priority: 19
     enrichments:
       - OVERVIEW_COG
   -
@@ -237,7 +248,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 18
+    priority: 20
     enrichments:
       - OVERVIEW_COG
   -
@@ -248,7 +259,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 19
+    priority: 21
     enrichments:
       - OVERVIEW_COG
   -
@@ -259,7 +270,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 21
+    priority: 23
     enrichments:
       - OVERVIEW_COG
   -
@@ -270,7 +281,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 22
+    priority: 24
     enrichments:
       - OVERVIEW_COG
   -
@@ -284,7 +295,7 @@ drivers:
       product_types:
         - platero
         - hammer
-    priority: 23
+    priority: 25
     enrichments:
       - OVERVIEW_COG
 
@@ -296,7 +307,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 24
+    priority: 26
     enrichments:
       - OVERVIEW_COG
   -
@@ -307,7 +318,7 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 25
+    priority: 27
     enrichments:
       - OVERVIEW_COG
   - 
@@ -318,4 +329,4 @@ drivers:
       tmp_directory: $TMP_FOLDER|/tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 26
+    priority: 28

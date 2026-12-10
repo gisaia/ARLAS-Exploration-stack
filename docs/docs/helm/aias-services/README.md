@@ -1,6 +1,6 @@
 # aias-services
 
-![Version: 28.11.0](https://img.shields.io/badge/Version-28.11.0-informational?style=flat-square) ![AppVersion: 0.21.1](https://img.shields.io/badge/AppVersion-0.21.1-informational?style=flat-square)
+![Version: 28.11.0](https://img.shields.io/badge/Version-28.11.0-informational?style=flat-square) ![AppVersion: 0.21.2](https://img.shields.io/badge/AppVersion-0.21.2-informational?style=flat-square)
 
 A Helm Chart to deploy ARLAS AIAS Services
 
@@ -61,7 +61,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.agate.extraInitContainers | string | `nil` |  |
 | services.agate.extraVolumeMounts | string | `nil` |  |
 | services.agate.extraVolumes | string | `nil` |  |
-| services.agate.image | string | `"gisaia/agate:0.21.1"` |  |
+| services.agate.image | string | `"gisaia/agate:0.21.2"` |  |
 | services.agate.imagePullSecrets | list | `[]` | Extra environment variables for the agate container |
 | services.agate.nodeSelector | object | `{}` | Node selector for AGATE service pods |
 | services.agate.replicaCount | int | `1` | Number of AGATE service replicas |
@@ -71,7 +71,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.agate.tolerations | list | `[]` | Tolerations for AGATE service pods |
 | services.agate.urlPrefix | string | `"/agate"` |  |
 | services.airs.affinity | object | `{}` | Affinity for AIRS service pods |
-| services.airs.configuration.arlaseoCollectionUrl | string | `"https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.19.0/conf/collection.json"` | ARLAS-EO collection URL used for initializing new collections. |
+| services.airs.configuration.arlaseoCollectionUrl | string | `"https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.21.2/conf/collection.json"` | ARLAS-EO collection URL used for initializing new collections. |
 | services.airs.configuration.arlaseoMappingUrl | string | `"/app/mappings/arlas_eo_mapping.json"` | ARLAS-EO mapping and collection URLs used for initializing new indices of new collections |
 | services.airs.configuration.indexCollectionPrefix | string | `"org.com@airs"` | Prefix for elasticsearch indices created for AIRS collections. This MUST contain the organization name followed by '@' followed by a custom suffix, e.g. org.com@airs |
 | services.airs.configuration.s3.accessKeyId | string | `"airs"` | S3 access key id |
@@ -88,7 +88,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.airs.extraInitContainers | list | `[]` |  |
 | services.airs.extraVolumeMounts | list | `[]` |  |
 | services.airs.extraVolumes | list | `[]` |  |
-| services.airs.image | string | `"gisaia/airs:0.21.1"` |  |
+| services.airs.image | string | `"gisaia/airs:0.21.2"` |  |
 | services.airs.imagePullSecrets | list | `[]` |  |
 | services.airs.nodeSelector | object | `{}` | Node selector for AIRS service pods |
 | services.airs.replicaCount | int | `1` | Number of AIRS service replicas |
@@ -170,15 +170,15 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.axelspace.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.axelspace.enabled | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.axelspace.overview_warp_options.dstSRS | string | `"EPSG:4326"` |  |
-| services.aproc.configuration.extensions.ingest.drivers.axelspace.priority | int | `16` |  |
+| services.aproc.configuration.extensions.ingest.drivers.axelspace.priority | int | `18` |  |
 | services.aproc.configuration.extensions.ingest.drivers.bsg.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.bsg.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.bsg.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.bsg.priority | int | `10` |  |
+| services.aproc.configuration.extensions.ingest.drivers.bsg.priority | int | `12` |  |
 | services.aproc.configuration.extensions.ingest.drivers.capella.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.capella.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.capella.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.capella.priority | int | `21` |  |
+| services.aproc.configuration.extensions.ingest.drivers.capella.priority | int | `23` |  |
 | services.aproc.configuration.extensions.ingest.drivers.cosmoskymed.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.cosmoskymed.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.cosmoskymed.enabled | bool | `true` |  |
@@ -200,11 +200,15 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.geosat.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.geosat.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.geosat.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.geosat.priority | int | `17` |  |
+| services.aproc.configuration.extensions.ingest.drivers.geosat.priority | int | `19` |  |
 | services.aproc.configuration.extensions.ingest.drivers.iceye.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.iceye.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.iceye.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.iceye.priority | int | `13` |  |
+| services.aproc.configuration.extensions.ingest.drivers.iceye.priority | int | `14` |  |
+| services.aproc.configuration.extensions.ingest.drivers.iceye_stac.build_overview_when_local | bool | `true` |  |
+| services.aproc.configuration.extensions.ingest.drivers.iceye_stac.build_overview_when_remote | bool | `true` |  |
+| services.aproc.configuration.extensions.ingest.drivers.iceye_stac.enabled | bool | `true` |  |
+| services.aproc.configuration.extensions.ingest.drivers.iceye_stac.priority | int | `13` |  |
 | services.aproc.configuration.extensions.ingest.drivers.jpeg2000.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.jpeg2000.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.jpeg2000.enabled | bool | `true` |  |
@@ -212,25 +216,25 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.landsat.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.landsat.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.landsat.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.landsat.priority | int | `19` |  |
+| services.aproc.configuration.extensions.ingest.drivers.landsat.priority | int | `21` |  |
 | services.aproc.configuration.extensions.ingest.drivers.opencosmos.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.opencosmos.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.opencosmos.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.opencosmos.priority | int | `23` |  |
+| services.aproc.configuration.extensions.ingest.drivers.opencosmos.priority | int | `25` |  |
 | services.aproc.configuration.extensions.ingest.drivers.opencosmos.product_types[0] | string | `"platero"` |  |
 | services.aproc.configuration.extensions.ingest.drivers.opencosmos.product_types[1] | string | `"hammer"` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.osk.priority | int | `26` |  |
+| services.aproc.configuration.extensions.ingest.drivers.osk.priority | int | `28` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk_stac.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk_stac.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.osk_stac.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.osk_stac.priority | int | `25` |  |
+| services.aproc.configuration.extensions.ingest.drivers.osk_stac.priority | int | `27` |  |
 | services.aproc.configuration.extensions.ingest.drivers.radarsat2.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.radarsat2.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.radarsat2.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.radarsat2.priority | int | `14` |  |
+| services.aproc.configuration.extensions.ingest.drivers.radarsat2.priority | int | `16` |  |
 | services.aproc.configuration.extensions.ingest.drivers.rapideye.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.rapideye.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.rapideye.enabled | bool | `true` |  |
@@ -238,23 +242,23 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.saocom.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.saocom.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.saocom.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.saocom.priority | int | `24` |  |
+| services.aproc.configuration.extensions.ingest.drivers.saocom.priority | int | `26` |  |
 | services.aproc.configuration.extensions.ingest.drivers.satellogic.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.satellogic.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.satellogic.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.satellogic.priority | int | `20` |  |
+| services.aproc.configuration.extensions.ingest.drivers.satellogic.priority | int | `22` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel1.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel1.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel1.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.sentinel1.priority | int | `12` |  |
+| services.aproc.configuration.extensions.ingest.drivers.sentinel1.priority | int | `9` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel2.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel2.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.sentinel2.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.sentinel2.priority | int | `11` |  |
+| services.aproc.configuration.extensions.ingest.drivers.sentinel2.priority | int | `15` |  |
 | services.aproc.configuration.extensions.ingest.drivers.skysat.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.skysat.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.skysat.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.skysat.priority | int | `15` |  |
+| services.aproc.configuration.extensions.ingest.drivers.skysat.priority | int | `17` |  |
 | services.aproc.configuration.extensions.ingest.drivers.spot5.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.spot5.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.spot5.enabled | bool | `true` |  |
@@ -262,7 +266,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.superview.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.superview.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.superview.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.superview.priority | int | `22` |  |
+| services.aproc.configuration.extensions.ingest.drivers.superview.priority | int | `24` |  |
 | services.aproc.configuration.extensions.ingest.drivers.terrasarx.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.terrasarx.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.terrasarx.enabled | bool | `true` |  |
@@ -274,15 +278,15 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.ingest.drivers.umbra.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.umbra.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.umbra.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.umbra.priority | int | `9` |  |
+| services.aproc.configuration.extensions.ingest.drivers.umbra.priority | int | `10` |  |
 | services.aproc.configuration.extensions.ingest.drivers.umbra_stac.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.umbra_stac.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.umbra_stac.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.umbra_stac.priority | int | `9` |  |
+| services.aproc.configuration.extensions.ingest.drivers.umbra_stac.priority | int | `11` |  |
 | services.aproc.configuration.extensions.ingest.drivers.wyvern.build_overview_when_local | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.wyvern.build_overview_when_remote | bool | `true` |  |
 | services.aproc.configuration.extensions.ingest.drivers.wyvern.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.ingest.drivers.wyvern.priority | int | `18` |  |
+| services.aproc.configuration.extensions.ingest.drivers.wyvern.priority | int | `20` |  |
 | services.aproc.configuration.extensions.ingest.enabled | bool | `true` | Whether the archive ingest extension is enabled or not |
 | services.aproc.configuration.extensions.ingest.enrichments[0] | string | `"OVERVIEW_COG"` |  |
 | services.aproc.configuration.extensions.ingest.inputsDirectory | string | `"/inputs"` | Directory where archives to ingest are stored |
@@ -294,7 +298,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.service.extraInitContainers | string | `nil` |  |
 | services.aproc.service.extraVolumeMounts | string | `nil` |  |
 | services.aproc.service.extraVolumes | string | `nil` |  |
-| services.aproc.service.image | string | `"gisaia/aproc-service:0.21.1"` |  |
+| services.aproc.service.image | string | `"gisaia/aproc-service:0.21.2"` |  |
 | services.aproc.service.imagePullSecrets | list | `[]` |  |
 | services.aproc.service.nodeSelector | object | `{}` | Node selector for APROC service pods |
 | services.aproc.service.replicaCount | int | `1` | Number of APROC service replicas |
@@ -309,7 +313,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.worker.extraInitContainers | string | `nil` |  |
 | services.aproc.worker.extraVolumeMounts | string | `nil` |  |
 | services.aproc.worker.extraVolumes | string | `nil` |  |
-| services.aproc.worker.image | string | `"gisaia/aproc-proc:0.21.1"` |  |
+| services.aproc.worker.image | string | `"gisaia/aproc-proc:0.21.2"` |  |
 | services.aproc.worker.imagePullSecrets | list | `[]` |  |
 | services.aproc.worker.nodeSelector | object | `{}` | Node selector for APROC worker pods |
 | services.aproc.worker.replicaCount | int | `1` | Number of APROC worker replicas |
@@ -323,7 +327,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.fam.extraInitContainers | string | `nil` |  |
 | services.fam.extraVolumeMounts | string | `nil` |  |
 | services.fam.extraVolumes | string | `nil` |  |
-| services.fam.image | string | `"gisaia/fam:0.21.1"` |  |
+| services.fam.image | string | `"gisaia/fam:0.21.2"` |  |
 | services.fam.imagePullSecrets | list | `[]` | Extra environment variables for the fam container |
 | services.fam.nodeSelector | object | `{}` | Node selector for FAM service pods |
 | services.fam.replicaCount | int | `1` | Number of FAM service replicas |

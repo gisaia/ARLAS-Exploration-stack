@@ -18,7 +18,7 @@ services:
     allowPrivilegeEscalation: false
   airs:
     serviceName: airs-server
-    image: gisaia/airs:0.21.1
+    image: gisaia/airs:0.21.2
     imagePullSecrets: []
     extraContainers: []
     extraInitContainers: []
@@ -71,13 +71,13 @@ services:
 
       # -- ARLAS-EO mapping and collection URLs used for initializing new indices of new collections
       arlaseoMappingUrl: /app/mappings/arlas_eo_mapping.json
-      # arlaseoMappingUrl: https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.21.1/conf/mapping.json
+      # arlaseoMappingUrl: https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.21.2/conf/mapping.json
       # -- ARLAS-EO collection URL used for initializing new collections.
-      arlaseoCollectionUrl: https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.19.0/conf/collection.json
+      arlaseoCollectionUrl: https://raw.githubusercontent.com/gisaia/aias/refs/tags/0.21.2/conf/collection.json
 
   fam:
     serviceName: arlas-fam
-    image: gisaia/fam:0.21.1
+    image: gisaia/fam:0.21.2
     # -- Extra environment variables for the fam container
     imagePullSecrets: []
     extraContainers: []
@@ -106,7 +106,7 @@ services:
 
   agate:
     serviceName: arlas-agate
-    image: gisaia/agate:0.21.1
+    image: gisaia/agate:0.21.2
     # -- Extra environment variables for the agate container
     imagePullSecrets: []
     extraContainers: []
@@ -308,7 +308,7 @@ services:
   aproc:
     service:
       serviceName: aproc-service
-      image: gisaia/aproc-service:0.21.1
+      image: gisaia/aproc-service:0.21.2
       imagePullSecrets: []
       extraContainers: []
       extraInitContainers:
@@ -335,7 +335,7 @@ services:
       affinity: {}
     worker:
       serviceName: aproc-proc
-      image: gisaia/aproc-proc:0.21.1
+      image: gisaia/aproc-proc:0.21.2
       imagePullSecrets: []
       extraContainers: []
       extraInitContainers:
@@ -439,84 +439,89 @@ services:
                 dstSRS: EPSG:4326
             umbra:
               enabled: true
-              priority: 9
+              priority: 10
               build_overview_when_local: true
               build_overview_when_remote: true
             umbra_stac:
               enabled: true
-              priority: 9
+              priority: 11
               build_overview_when_local: true
               build_overview_when_remote: true
             bsg:
               enabled: true
-              priority: 10
+              priority: 12
               build_overview_when_local: true
               build_overview_when_remote: true
             sentinel2:
               enabled: true
-              priority: 11
+              priority: 15
               build_overview_when_local: true
               build_overview_when_remote: true
             sentinel1:
               enabled: true
-              priority: 12
+              priority: 9
               build_overview_when_local: true
               build_overview_when_remote: true
-            iceye:
+            iceye_stac:
               enabled: true
               priority: 13
               build_overview_when_local: true
               build_overview_when_remote: true
-            radarsat2:
+            iceye:
               enabled: true
               priority: 14
               build_overview_when_local: true
               build_overview_when_remote: true
+            radarsat2:
+              enabled: true
+              priority: 16
+              build_overview_when_local: true
+              build_overview_when_remote: true
             skysat:
               enabled: true
-              priority: 15
+              priority: 17
               build_overview_when_local: true
               build_overview_when_remote: true
             axelspace:
               enabled: true
-              priority: 16
+              priority: 18
               build_overview_when_local: true
               build_overview_when_remote: true
               overview_warp_options:
                 dstSRS: EPSG:4326
             geosat:
               enabled: true
-              priority: 17
+              priority: 19
               build_overview_when_local: true
               build_overview_when_remote: true
             wyvern:
               enabled: true
-              priority: 18
+              priority: 20
               build_overview_when_local: true
               build_overview_when_remote: true
             landsat:
               enabled: true
-              priority: 19
+              priority: 21
               build_overview_when_local: true
               build_overview_when_remote: true
             satellogic:
               enabled: true
-              priority: 20
+              priority: 22
               build_overview_when_local: true
               build_overview_when_remote: true
             capella:
               enabled: true
-              priority: 21
+              priority: 23
               build_overview_when_local: true
               build_overview_when_remote: true
             superview:
               enabled: true
-              priority: 22
+              priority: 24
               build_overview_when_local: true
               build_overview_when_remote: true
             opencosmos:
               enabled: true
-              priority: 23
+              priority: 25
               build_overview_when_local: true
               build_overview_when_remote: true
               product_types:
@@ -524,17 +529,17 @@ services:
                 - hammer
             saocom:
               enabled: true
-              priority: 24
+              priority: 26
               build_overview_when_local: true
               build_overview_when_remote: true
             osk_stac:
               enabled: true
-              priority: 25
+              priority: 27
               build_overview_when_local: true
               build_overview_when_remote: true
             osk:
               enabled: true
-              priority: 26
+              priority: 28
               build_overview_when_local: true
               build_overview_when_remote: true
             tiff:
