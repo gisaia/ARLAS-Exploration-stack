@@ -86,6 +86,17 @@ drivers:
     enrichments:    
       - OVERVIEW_COG
   -
+    name: sentinel1
+    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_1
+    assets_dir: /tmp/aproc/sentinel1
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 9
+    enrichments: []
+    # overview cog generation is disabled because the archive format is not supported by the cog drivers
+  -
     name: umbra
     class_name: extensions.aproc.proc.ingest.drivers.impl.umbra
     assets_dir: /tmp/aproc/umbra
@@ -93,7 +104,7 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
       tmp_directory: /tmp
-    priority: 9
+    priority: 10
     enrichments:
       - OVERVIEW_COG
   -
@@ -104,7 +115,7 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_local: true
       build_overview_when_remote: true
-    priority: 9
+    priority: 11
     enrichments:
       - OVERVIEW_COG
   -
@@ -115,7 +126,107 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_local: true
       build_overview_when_remote: true
-    priority: 10
+    priority: 12
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: iceye_stac
+    class_name: extensions.aproc.proc.ingest.drivers.impl.iceye_stac
+    assets_dir: /tmp/aproc/iceye_stac
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 13
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: iceye
+    class_name: extensions.aproc.proc.ingest.drivers.impl.iceye
+    assets_dir: /tmp/aproc/iceye
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 14
+    enrichments:
+    
+      - OVERVIEW_COG
+  -
+    name: sentinel2
+    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_2
+    assets_dir: /tmp/aproc/sentinel2
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 15
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: radarsat2
+    class_name: extensions.aproc.proc.ingest.drivers.impl.radarsat_2
+    assets_dir: /tmp/aproc/radarsat2
+    configuration:
+      build_overview_when_remote: true
+      build_overview_when_local: true
+      tmp_directory: /tmp
+    priority: 16
+    enrichments: []
+    # overview cog generation is disabled because the archive format is not supported by the cog drivers
+  -
+    name: skysat
+    class_name: extensions.aproc.proc.ingest.drivers.impl.skysat
+    assets_dir: /tmp/aproc/skysat
+    configuration:
+      build_overview_when_remote: true
+      build_overview_when_local: true
+      tmp_directory: /tmp
+    priority: 17
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: axelspace
+    class_name: extensions.aproc.proc.ingest.drivers.impl.axelspace
+    assets_dir: /tmp/aproc/axelspace
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_local: true
+      build_overview_when_remote: true
+    priority: 18
+    enrichments: []
+    # overview cog generation is disabled because the archive format is not supported by the cog drivers (no data asset)
+  -
+    name: geosat
+    class_name: extensions.aproc.proc.ingest.drivers.impl.geosat
+    assets_dir: /tmp/aproc/geosat
+    configuration:
+      build_overview_when_remote: true
+      build_overview_when_local: true
+      tmp_directory: $TMP_FOLDER|/tmp
+    priority: 19
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: wyvern
+    class_name: extensions.aproc.proc.ingest.drivers.impl.wyvern
+    assets_dir: /tmp/aproc/wyvern
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 20
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: landsat
+    class_name: extensions.aproc.proc.ingest.drivers.impl.landsat
+    assets_dir: /tmp/aproc/landsat
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 21
     enrichments:
       - OVERVIEW_COG
   -
@@ -126,9 +237,77 @@ drivers:
       tmp_directory: /tmp
       build_overview_when_remote: true
       build_overview_when_local: true
-    priority: 20
+    priority: 22
     enrichments:
       - OVERVIEW_COG
+  -
+    name: capella
+    class_name: extensions.aproc.proc.ingest.drivers.impl.capella
+    assets_dir: /tmp/aproc/capella
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 23
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: superview
+    class_name: extensions.aproc.proc.ingest.drivers.impl.superview
+    assets_dir: /tmp/aproc/superview
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 24
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: opencosmos
+    class_name: extensions.aproc.proc.ingest.drivers.impl.opencosmos
+    assets_dir: /tmp/aproc/opencosmos
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+      product_types:
+        - platero
+        - hammer
+    priority: 25
+    enrichments:
+      - OVERVIEW_COG
+
+  - 
+    name: saocom
+    class_name: extensions.aproc.proc.ingest.drivers.impl.saocom
+    assets_dir: /tmp/aproc/saocom
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 26
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: osk_stac
+    class_name: extensions.aproc.proc.ingest.drivers.impl.osk_stac
+    assets_dir: /tmp/aproc/osk_stac
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 27
+    enrichments:
+      - OVERVIEW_COG
+  - 
+    name: osk
+    class_name: extensions.aproc.proc.ingest.drivers.impl.osk
+    assets_dir: /tmp/aproc/osk
+    configuration:
+      tmp_directory: $TMP_FOLDER|/tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 28
   -
     name: tiff
     class_name: extensions.aproc.proc.ingest.drivers.impl.tiff
@@ -151,171 +330,3 @@ drivers:
     priority: 101
     enrichments:
       - OVERVIEW_COG
-  -
-    name: sentinel2
-    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_2
-    assets_dir: /tmp/aproc/sentinel2
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 11
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: sentinel1
-    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_1
-    assets_dir: /tmp/aproc/sentinel1
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 12
-    enrichments: []
-    # overview cog generation is disabled because the archive format is not supported by the cog drivers
-  -
-    name: iceye
-    class_name: extensions.aproc.proc.ingest.drivers.impl.iceye
-    assets_dir: /tmp/aproc/iceye
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 13
-    enrichments:
-    
-      - OVERVIEW_COG
-  -
-    name: radarsat2
-    class_name: extensions.aproc.proc.ingest.drivers.impl.radarsat_2
-    assets_dir: /tmp/aproc/radarsat2
-    configuration:
-      build_overview_when_remote: true
-      build_overview_when_local: true
-      tmp_directory: /tmp
-    priority: 14
-    enrichments: []
-    # overview cog generation is disabled because the archive format is not supported by the cog drivers
-  -
-    name: skysat
-    class_name: extensions.aproc.proc.ingest.drivers.impl.skysat
-    assets_dir: /tmp/aproc/skysat
-    configuration:
-      build_overview_when_remote: true
-      build_overview_when_local: true
-      tmp_directory: /tmp
-    priority: 15
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: axelspace
-    class_name: extensions.aproc.proc.ingest.drivers.impl.axelspace
-    assets_dir: /tmp/aproc/axelspace
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_local: true
-      build_overview_when_remote: true
-    priority: 16
-    enrichments: []
-    # overview cog generation is disabled because the archive format is not supported by the cog drivers (no data asset)
-  -
-    name: geosat
-    class_name: extensions.aproc.proc.ingest.drivers.impl.geosat
-    assets_dir: /tmp/aproc/geosat
-    configuration:
-      build_overview_when_remote: true
-      build_overview_when_local: true
-      tmp_directory: $TMP_FOLDER|/tmp
-    priority: 17
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: wyvern
-    class_name: extensions.aproc.proc.ingest.drivers.impl.wyvern
-    assets_dir: /tmp/aproc/wyvern
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 18
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: landsat
-    class_name: extensions.aproc.proc.ingest.drivers.impl.landsat
-    assets_dir: /tmp/aproc/landsat
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 19
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: capella
-    class_name: extensions.aproc.proc.ingest.drivers.impl.capella
-    assets_dir: /tmp/aproc/capella
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 21
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: superview
-    class_name: extensions.aproc.proc.ingest.drivers.impl.superview
-    assets_dir: /tmp/aproc/superview
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 22
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: opencosmos
-    class_name: extensions.aproc.proc.ingest.drivers.impl.opencosmos
-    assets_dir: /tmp/aproc/opencosmos
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-      product_types:
-        - platero
-        - hammer
-    priority: 23
-    enrichments:
-      - OVERVIEW_COG
-
-  - 
-    name: saocom
-    class_name: extensions.aproc.proc.ingest.drivers.impl.saocom
-    assets_dir: /tmp/aproc/saocom
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 24
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: osk_stac
-    class_name: extensions.aproc.proc.ingest.drivers.impl.osk_stac
-    assets_dir: /tmp/aproc/osk_stac
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 25
-    enrichments:
-      - OVERVIEW_COG
-  - 
-    name: osk
-    class_name: extensions.aproc.proc.ingest.drivers.impl.osk
-    assets_dir: /tmp/aproc/osk
-    configuration:
-      tmp_directory: $TMP_FOLDER|/tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 26

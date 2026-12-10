@@ -400,6 +400,20 @@ data:
         # overview cog generation is disabled because the archive format is not supported by the cog drivers
       {{- end }}
 
+      {{- if .Values.services.aproc.configuration.extensions.ingest.drivers.iceye_stac.enabled }}
+      -
+        name: iceye_stac
+        class_name: extensions.aproc.proc.ingest.drivers.impl.iceye_stac
+        assets_dir: /tmp/aproc/iceye_stac
+        configuration:
+          tmp_directory: $TMP_FOLDER|/tmp
+          build_overview_when_remote: {{ .Values.services.aproc.configuration.extensions.ingest.drivers.iceye_stac.build_overview_when_remote }}
+          build_overview_when_local: {{ .Values.services.aproc.configuration.extensions.ingest.drivers.iceye_stac.build_overview_when_local }}
+        priority: {{ .Values.services.aproc.configuration.extensions.ingest.drivers.iceye_stac.priority }}
+        enrichments:
+        {{ .Values.services.aproc.configuration.extensions.ingest.enrichments | toYaml | nindent 10 }}
+      {{- end }}
+
       {{- if .Values.services.aproc.configuration.extensions.ingest.drivers.iceye.enabled }}
       -
         name: iceye

@@ -2,6 +2,7 @@
 .DS_Store
 conf/aias/roles.yaml
 conf/apisix/apisix.yaml
+conf/secret.env
 conf/server.crt
 conf/server.key
 conf/server.csr
@@ -30,4 +31,5 @@ conf/custom.env
 k8s/charts/arlas-stack/Chart.lock
 k8s/charts/arlas-stack/charts
 k8s/charts/arlas-stack/templates/*-certificate-configmap.yaml
+k8s/charts/arlas-stack/templates/keycloak-operator/
 custom_values.yaml
