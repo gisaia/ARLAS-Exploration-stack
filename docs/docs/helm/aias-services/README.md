@@ -1,6 +1,6 @@
 # aias-services
 
-![Version: 28.11.0](https://img.shields.io/badge/Version-28.11.0-informational?style=flat-square) ![AppVersion: 0.21.2](https://img.shields.io/badge/AppVersion-0.21.2-informational?style=flat-square)
+![Version: 28.12.0](https://img.shields.io/badge/Version-28.12.0-informational?style=flat-square) ![AppVersion: 0.21.2](https://img.shields.io/badge/AppVersion-0.21.2-informational?style=flat-square)
 
 A Helm Chart to deploy ARLAS AIAS Services
 
@@ -110,13 +110,7 @@ A Helm Chart to deploy ARLAS AIAS Services
 | services.aproc.configuration.extensions.directoryIngest.enabled | bool | `true` | Whether the directory ingest extension is enabled or not |
 | services.aproc.configuration.extensions.download.cleanOutboxDir | bool | `true` | should directory where download are temporally built before copy are cleaned |
 | services.aproc.configuration.extensions.download.downloadMappingUrl | string | `"/app/mappings/arlas_eo_download_mapping.json"` | Downloads mapping configuration for indexing the download requests |
-| services.aproc.configuration.extensions.download.drivers.copy | object | `{"enabled":true,"priority":4}` | drivers used for building the downloads. This list should remain as is unless you have custom download drivers |
-| services.aproc.configuration.extensions.download.drivers.imageFile.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.download.drivers.imageFile.priority | int | `3` |  |
-| services.aproc.configuration.extensions.download.drivers.metFile.enabled | bool | `true` |  |
-| services.aproc.configuration.extensions.download.drivers.metFile.priority | int | `2` |  |
-| services.aproc.configuration.extensions.download.drivers.zarr.enabled | bool | `false` |  |
-| services.aproc.configuration.extensions.download.drivers.zarr.priority | int | `1` |  |
+| services.aproc.configuration.extensions.download.drivers | object | `{"copy":{"enabled":true,"priority":4},"imageFile":{"enabled":true,"priority":3},"metFile":{"enabled":true,"priority":2},"zarr":{"enabled":false,"priority":1}}` | drivers used for building the downloads. This list should remain as is unless you have custom download drivers |
 | services.aproc.configuration.extensions.download.emails.message.admin.emails | string | `"admin@the.boss,someone.else@the.boss"` | admin emails that will receive the download notifications, other than the user himself |
 | services.aproc.configuration.extensions.download.emails.message.done.admin | object | `{"content":"The download of {collection}/{item_id} for {arlas-user-email} is available in {target_directory} ({file_name}) for projection {target_projection} ({target_format}). <br>ARLAS Services.","subject":"The download of {collection}/{item_id} for {arlas-user-email} is available."}` | Message templates for download done notifications to admins |
 | services.aproc.configuration.extensions.download.emails.message.done.user | object | `{"content":"ARLAS Services - Dear {arlas-user-email}. <br>Your download of {collection}/{item_id} is available for projection {target_projection} ({target_format}). <br>ARLAS Services.","subject":"ARLAS Services - Your download of {collection}/{item_id} is available."}` | Message templates for download done notifications to users |
