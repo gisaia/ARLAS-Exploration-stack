@@ -86,6 +86,17 @@ drivers:
     enrichments:    
       - OVERVIEW_COG
   -
+    name: sentinel1
+    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_1
+    assets_dir: /tmp/aproc/sentinel1
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 9
+    enrichments: []
+    # overview cog generation is disabled because the archive format is not supported by the cog drivers
+  -
     name: umbra
     class_name: extensions.aproc.proc.ingest.drivers.impl.umbra
     assets_dir: /tmp/aproc/umbra
@@ -119,61 +130,6 @@ drivers:
     enrichments:
       - OVERVIEW_COG
   -
-    name: satellogic
-    class_name: extensions.aproc.proc.ingest.drivers.impl.satellogic
-    assets_dir: /tmp/aproc/satellogic
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 22
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: tiff
-    class_name: extensions.aproc.proc.ingest.drivers.impl.tiff
-    assets_dir: /tmp/aproc/tiff
-    configuration:
-      build_overview_when_remote: true
-      build_overview_when_local: true
-      tmp_directory: /tmp
-    priority: 100
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: jpeg2000
-    class_name: extensions.aproc.proc.ingest.drivers.impl.jpeg2000
-    assets_dir: /tmp/aproc/jpeg2000
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 101
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: sentinel2
-    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_2
-    assets_dir: /tmp/aproc/sentinel2
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 15
-    enrichments:
-      - OVERVIEW_COG
-  -
-    name: sentinel1
-    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_1
-    assets_dir: /tmp/aproc/sentinel1
-    configuration:
-      tmp_directory: /tmp
-      build_overview_when_remote: true
-      build_overview_when_local: true
-    priority: 9
-    enrichments: []
-    # overview cog generation is disabled because the archive format is not supported by the cog drivers
-  -
     name: iceye_stac
     class_name: extensions.aproc.proc.ingest.drivers.impl.iceye_stac
     assets_dir: /tmp/aproc/iceye_stac
@@ -195,6 +151,17 @@ drivers:
     priority: 14
     enrichments:
     
+      - OVERVIEW_COG
+  -
+    name: sentinel2
+    class_name: extensions.aproc.proc.ingest.drivers.impl.sentinel_2
+    assets_dir: /tmp/aproc/sentinel2
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 15
+    enrichments:
       - OVERVIEW_COG
   -
     name: radarsat2
@@ -260,6 +227,17 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
     priority: 21
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: satellogic
+    class_name: extensions.aproc.proc.ingest.drivers.impl.satellogic
+    assets_dir: /tmp/aproc/satellogic
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 22
     enrichments:
       - OVERVIEW_COG
   -
@@ -330,3 +308,25 @@ drivers:
       build_overview_when_remote: true
       build_overview_when_local: true
     priority: 28
+  -
+    name: tiff
+    class_name: extensions.aproc.proc.ingest.drivers.impl.tiff
+    assets_dir: /tmp/aproc/tiff
+    configuration:
+      build_overview_when_remote: true
+      build_overview_when_local: true
+      tmp_directory: /tmp
+    priority: 100
+    enrichments:
+      - OVERVIEW_COG
+  -
+    name: jpeg2000
+    class_name: extensions.aproc.proc.ingest.drivers.impl.jpeg2000
+    assets_dir: /tmp/aproc/jpeg2000
+    configuration:
+      tmp_directory: /tmp
+      build_overview_when_remote: true
+      build_overview_when_local: true
+    priority: 101
+    enrichments:
+      - OVERVIEW_COG

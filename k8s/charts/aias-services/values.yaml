@@ -437,6 +437,11 @@ services:
               build_overview_when_remote: true
               overview_warp_options:
                 dstSRS: EPSG:4326
+            sentinel1:
+              enabled: true
+              priority: 9
+              build_overview_when_local: true
+              build_overview_when_remote: true
             umbra:
               enabled: true
               priority: 10
@@ -452,16 +457,6 @@ services:
               priority: 12
               build_overview_when_local: true
               build_overview_when_remote: true
-            sentinel2:
-              enabled: true
-              priority: 15
-              build_overview_when_local: true
-              build_overview_when_remote: true
-            sentinel1:
-              enabled: true
-              priority: 9
-              build_overview_when_local: true
-              build_overview_when_remote: true
             iceye_stac:
               enabled: true
               priority: 13
@@ -470,6 +465,11 @@ services:
             iceye:
               enabled: true
               priority: 14
+              build_overview_when_local: true
+              build_overview_when_remote: true
+            sentinel2:
+              enabled: true
+              priority: 15
               build_overview_when_local: true
               build_overview_when_remote: true
             radarsat2:
@@ -606,20 +606,20 @@ services:
         download:
           # -- Whether the download extension is enabled or not
           enabled: true
+          # -- drivers used for building the downloads. This list should remain as is unless you have custom download drivers
           drivers:
-            # -- drivers used for building the downloads. This list should remain as is unless you have custom download drivers
-            copy:
-              enabled: true
-              priority: 4
+            zarr:
+              enabled: false
+              priority: 1
             metFile:
               enabled: true
               priority: 2
             imageFile:
               enabled: true
               priority: 3
-            zarr:
-              enabled: false
-              priority: 1
+            copy:
+              enabled: true
+              priority: 4
 
           # -- Downloads mapping configuration for indexing the download requests
           downloadMappingUrl: /app/mappings/arlas_eo_download_mapping.json
