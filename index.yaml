@@ -11,6 +11,15 @@ entries:
     - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/aias-services-29.0.0.tgz
     version: 29.0.0
   - apiVersion: v2
+    appVersion: 0.21.2
+    created: "2026-12-10T16:35:11.316999271Z"
+    description: A Helm Chart to deploy ARLAS AIAS Services
+    digest: 037a3cd0813da5e6452061e36924c93eeb24e2f995b2e395e8424f77a92008f3
+    name: aias-services
+    urls:
+    - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/aias-services-28.12.0.tgz
+    version: 28.12.0
+  - apiVersion: v2
     appVersion: 0.21.1
     created: "2026-10-29T14:02:21.371699452Z"
     description: A Helm Chart to deploy ARLAS AIAS Services
@@ -212,6 +221,52 @@ entries:
     urls:
     - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/arlas-aias-29.0.0.tgz
     version: 29.0.0
+  - apiVersion: v2
+    appVersion: 28.12.0
+    created: "2026-12-10T16:35:11.341297049Z"
+    dependencies:
+    - condition: deployment.arlas.services.enabled
+      name: arlas-services
+      repository: https://gisaia.github.io/ARLAS-Exploration-stack/
+      version: 28.12.0
+    - condition: deployment.aias.enabled
+      name: aias-services
+      repository: https://gisaia.github.io/ARLAS-Exploration-stack/
+      version: 28.12.0
+    - condition: deployment.arlas.uis.enabled
+      name: arlas-uis
+      repository: https://gisaia.github.io/ARLAS-Exploration-stack/
+      version: 28.12.0
+    - condition: deployment.titiler.enabled
+      name: titiler
+      repository: https://gisaia.github.io/ARLAS-Exploration-stack/
+      version: 28.12.0
+    - condition: deployment.elasticsearch.enabled
+      name: elasticsearch
+      repository: https://charts.bitnami.com/bitnami
+      version: 22.0.4
+    - condition: deployment.minio.enabled
+      name: minio
+      repository: https://charts.bitnami.com/bitnami
+      version: 14.10.5
+    - condition: deployment.rabbitmq.enabled
+      name: rabbitmq
+      repository: https://charts.bitnami.com/bitnami
+      version: 16.0.11
+    - condition: deployment.redis.enabled
+      name: redis
+      repository: https://charts.bitnami.com/bitnami
+      version: 21.2.13
+    - condition: deployment.keycloak.enabled
+      name: keycloak
+      repository: https://charts.bitnami.com/bitnami
+      version: 25.2.0
+    description: A Helm Chart to deploy the ARLAS Exploration Stack with AIAS services
+    digest: 220a0ca2e29d89f9841fcdde3ccee1be9247a2a59660c919346d4140407c0fb4
+    name: arlas-aias
+    urls:
+    - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/arlas-aias-28.12.0.tgz
+    version: 28.12.0
   - apiVersion: v2
     appVersion: 28.11.0
     created: "2026-10-29T14:02:21.415161742Z"
@@ -1098,6 +1153,15 @@ entries:
     version: 29.0.0
   - apiVersion: v2
     appVersion: 28.0.0
+    created: "2026-12-10T16:35:11.341773077Z"
+    description: A Helm Chart to deploy ARLAS Server
+    digest: 6b32c30263b4ee3076242d803db426ab06c0d54b5df2ce8eb99c6f078a61b26b
+    name: arlas-services
+    urls:
+    - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/arlas-services-28.12.0.tgz
+    version: 28.12.0
+  - apiVersion: v2
+    appVersion: 28.0.0
     created: "2026-10-29T14:02:21.415907362Z"
     description: A Helm Chart to deploy ARLAS Server
     digest: 8259b4869675bc257787a3dfa4e156b5065c5b38bcf3362282dc8179acae57c0
@@ -1277,6 +1341,15 @@ entries:
     urls:
     - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/arlas-uis-29.0.0.tgz
     version: 29.0.0
+  - apiVersion: v2
+    appVersion: 28.0.3
+    created: "2026-12-10T16:35:11.342381374Z"
+    description: A Helm Chart to deploy ARLAS User Interfaces
+    digest: ec7dc111f9100937e3d4d32e7bad82b604cd608bba36aeb012dcc7fcd48377a4
+    name: arlas-uis
+    urls:
+    - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/arlas-uis-28.12.0.tgz
+    version: 28.12.0
   - apiVersion: v2
     appVersion: 28.0.3
     created: "2026-10-29T14:02:21.416838027Z"
@@ -1463,6 +1536,21 @@ entries:
     urls:
     - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/titiler-29.0.0.tgz
     version: 29.0.0
+  - apiVersion: v1
+    appVersion: latest
+    created: "2026-12-10T16:35:11.34265743Z"
+    description: A dynamic Web Map tile server
+    digest: 88ea0cae6c239afbae290b8cdaa9164ba5e0fef8c22b99771186dcd9d7d3688a
+    icon: https://raw.githubusercontent.com/developmentseed/titiler/main/docs/logos/TiTiler_logo_small.png
+    maintainers:
+    - name: emmanuelmathot
+      url: https://github.com/emmanuelmathot
+    - name: ciaransweet
+      url: https://github.com/ciaransweet
+    name: titiler
+    urls:
+    - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/titiler-28.12.0.tgz
+    version: 28.12.0
   - apiVersion: v1
     appVersion: latest
     created: "2026-10-29T14:02:21.417224568Z"
@@ -1705,4 +1793,4 @@ entries:
     urls:
     - https://raw.githubusercontent.com/gisaia/ARLAS-Exploration-stack/gh-pages/helm/titiler-27.55.0.tgz
     version: 27.55.0
-generated: "2026-11-25T08:57:44.914406847Z"
+generated: "2026-12-10T16:35:11.315352337Z"
