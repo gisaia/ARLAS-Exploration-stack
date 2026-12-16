@@ -31,6 +31,7 @@ services:
     extraVolumeMounts:
     extraVolumes:
     urlPrefix: /arlas
+    urlAdminPrefix: ""
     publicUris: swagger.*:*,stac:GET,openapi.json:GET,stac/.*:GET/POST,explore/.*:GET/POST,persist/.*:GET,authorize/resources:GET
     resources:
       requests:   # autoscaling is based on requests.cpu and requests.memory, so we set it close to the limits to avoid scaling up too early
@@ -68,6 +69,7 @@ services:
     extraVolumeMounts:
     extraVolumes:
     urlPrefix: /permissions
+    urlAdminPrefix: ""
     publicUris: swagger.*:*,stac:GET,openapi.json:GET,stac/.*:GET/POST,explore/.*:GET/POST,persist/.*:GET,authorize/resources:GET
     resources:
       requests:
@@ -98,6 +100,7 @@ services:
     extraVolumeMounts:
     extraVolumes:
     urlPrefix: /persist
+    urlAdminPrefix: ""
     publicUris: swagger.*:*,stac:GET,openapi.json:GET,stac/.*:GET/POST,explore/.*:GET/POST,persist/.*:GET,authorize/resources:GET
     resources:
       requests:
