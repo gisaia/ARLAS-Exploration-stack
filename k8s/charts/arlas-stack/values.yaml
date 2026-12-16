@@ -373,6 +373,9 @@ arlas-uis:
       customi18nConfigMap: arlas-wui-custom-i18n
       # -- Extra environment variables for the basemap url to download at init container startup (no download if already present). If none specified, a small basemap is used. See for instance https://build.protomaps.com/20231225.pmtiles for a full basemap or https://storage.googleapis.com/gisaia-public/protomaps/world-20231225-0-9.pmtiles for zoom 0 to 9.
       basemapUrl:
+      # -- Curl docker image used to download the basemap.
+      curlImage:
+
 
 aias-services:
   # -- __Do not change:__ value defined in global section

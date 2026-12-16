@@ -118,6 +118,7 @@ A Helm Chart to deploy ARLAS User Interfaces
 | uis.serviceType | string | `"ClusterIP"` |  |
 | uis.wui.aboutAndTourConfigMapName | string | `"arlas-default-about-and-tour-configmap"` |  |
 | uis.wui.basemapUrl | string | `nil` |  |
+| uis.wui.curlImage | string | `nil` |  |
 | uis.wui.enabled | bool | `true` |  |
 | uis.wui.extraContainers | list | `[]` |  |
 | uis.wui.extraEnv | string | `nil` |  |

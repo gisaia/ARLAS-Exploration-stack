@@ -27,11 +27,11 @@ spec:
       {{- end }}
       initContainers:
         {{- if .Values.uis.wui.extraInitContainers }}
-        {{ .Values.uis.wui.extraInitContainers | toYaml | nindent 12 }}
+        {{ .Values.uis.wui.extraInitContainers | toYaml | nindent 8 }}
         {{- end }}
         {{- if .Values.uis.wui.basemapUrl }}
         - name: download-file
-          image: curlimages/curl:latest
+          image: {{ .Values.uis.wui.curlImage | default "curlimages/curl:latest" }}
           command: ["sh", "-c"]
           args:
             - '[ ! -f "/usr/share/nginx/html/assets/basemap/data/world.pmtiles" ] && (echo "Downloading basemap from ${BASEMAP_URL} ..." && curl -L -o /usr/share/nginx/html/assets/basemap/data/world.pmtiles  ${BASEMAP_URL} && ls -hl /usr/share/nginx/html/assets/basemap/data/world.pmtiles ) || echo "Basemap already exists, skipping download."'

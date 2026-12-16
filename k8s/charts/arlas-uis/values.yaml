@@ -23,6 +23,7 @@ uis:
     urlPrefix: /wui
     tabName: ARLAS Exploration
     basemapUrl:
+    curlImage:
     whitelistedUrls: [ https://tiles.mapterhorn.com ]
     aboutAndTourConfigMapName: arlas-default-about-and-tour-configmap
     imagePullSecrets: []
