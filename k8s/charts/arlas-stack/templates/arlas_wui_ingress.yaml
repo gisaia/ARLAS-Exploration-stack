@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /wui/?(.*)
+          - path: {{ (get .Values "arlas-uis").uis.wui.urlPrefix }}/?(.*)
             pathType: ImplementationSpecific
             backend:
               service:

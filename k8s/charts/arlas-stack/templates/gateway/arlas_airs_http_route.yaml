@@ -13,7 +13,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /airs/collections/
+            value: {{ (get .Values "aias-services").services.airs.urlPrefix }}/collections/
       backendRefs:
         - name: {{ (get .Values "aias-services").services.airs.serviceName }}
           port: {{ (get .Values "aias-services").services.servicePort }}

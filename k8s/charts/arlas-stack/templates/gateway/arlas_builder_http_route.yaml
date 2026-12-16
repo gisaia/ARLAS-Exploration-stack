@@ -13,18 +13,18 @@ spec:
     - matches:
         - path:
             type: Exact
-            value: /builder
+            value: {{ (get .Values "arlas-uis").uis.builder.urlPrefix }}
       filters:
         - type: RequestRedirect
           requestRedirect:
             statusCode: 301
             path:
               type: ReplaceFullPath
-              replaceFullPath: /builder/
+              replaceFullPath: {{ (get .Values "arlas-uis").uis.builder.urlPrefix }}/
     - matches:
         - path:
             type: PathPrefix
-            value: /builder/
+            value: {{ (get .Values "arlas-uis").uis.builder.urlPrefix }}/
       filters:
         - type: URLRewrite
           urlRewrite:

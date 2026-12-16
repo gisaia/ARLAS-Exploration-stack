@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /persist/
+          - path: {{ (get .Values "arlas-services").services.persistence.urlPrefix }}/
             pathType: Prefix
             backend:
               service:

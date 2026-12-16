@@ -13,18 +13,18 @@ spec:
     - matches:
         - path:
             type: Exact
-            value: /wui
+            value: {{ (get .Values "arlas-uis").uis.wui.urlPrefix }}
       filters:
         - type: RequestRedirect
           requestRedirect:
             statusCode: 301
             path:
               type: ReplaceFullPath
-              replaceFullPath: /wui/
+              replaceFullPath: {{ (get .Values "arlas-uis").uis.wui.urlPrefix }}/
     - matches:
         - path:
             type: PathPrefix
-            value: /wui/
+            value: {{ (get .Values "arlas-uis").uis.wui.urlPrefix }}/
       filters:
         - type: URLRewrite
           urlRewrite:

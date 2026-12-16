@@ -17,14 +17,14 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /fam/
+          - path: {{ (get .Values "aias-services").services.fam.urlPrefix }}/
             pathType: Prefix
             backend:
               service:
                 name: {{ (get .Values "aias-services").services.fam.serviceName }}
                 port:
                   number: {{ (get .Values "aias-services").services.servicePort }}
-          - path: /fam/files
+          - path: {{ (get .Values "aias-services").services.fam.urlPrefix }}/files
             pathType: Exact
             backend:
               service:

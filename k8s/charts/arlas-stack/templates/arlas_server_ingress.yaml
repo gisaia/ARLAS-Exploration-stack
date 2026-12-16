@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /arlas/
+          - path: {{ (get .Values "arlas-services").services.server.urlPrefix }}/
             pathType: Prefix
             backend:
               service:
