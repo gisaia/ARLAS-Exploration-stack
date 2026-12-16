@@ -21,6 +21,7 @@ A Helm Chart to deploy ARLAS Server
 | dnsDomain | string | `"localhost"` | DNS domain hosting ARLAS |
 | elastic.cluster | string | `"elastic"` |  |
 | elastic.existingSecret | string | `"arlas-stack-secret"` |  |
+| elastic.ignoreCerts | bool | `false` |  |
 | elastic.loginKey | string | `"elastic"` |  |
 | elastic.nodes | string | `"elasticsearch:9200"` |  |
 | elastic.passwordKey | string | `"password4elastic"` |  |

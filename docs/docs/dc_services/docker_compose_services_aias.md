@@ -38,6 +38,7 @@ Image: `ARLAS_SERVER_VERSION` with `gisaia/arlas-server:29.0.3` in `conf/version
 | `ARLAS_ELASTIC_CLUSTER` | `ARLAS_ELASTIC_CLUSTER` | `arlas-es-cluster` |  |  |
 | `ARLAS_ELASTIC_CREDENTIALS` | `ELASTIC_USER}:${ELASTIC_PASSWORD` | `` |  |  |
 | `ARLAS_ELASTIC_ENABLE_SSL` | `ARLAS_ELASTIC_ENABLE_SSL` | `true` |  use SSL to connect to elasticsearch |  |
+| `ARLAS_ELASTIC_IGNORE_CERTS` | `ARLAS_ELASTIC_IGNORE_CERTS` | `false` |  ingore certificate to connect to elasticsearch |  |
 | `ARLAS_ELASTIC_INDEX` | `ARLAS_ELASTIC_INDEX` | `.arlas` |  name of the index that is used for storing ARLAS configuration |  |
 | `ARLAS_ELASTIC_NODES` | `ARLAS_ELASTIC_NODES` | `elasticsearch:9200` |  comma separated list of elasticsearch nodes as host:port values |  |
 | `ARLAS_ELASTIC_SKIP_MASTER` | `ARLAS_ELASTIC_SKIP_MASTER` | `true` |  |  |
