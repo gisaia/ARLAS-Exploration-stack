@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /builder/?(.*)
+          - path: {{ (get .Values "arlas-uis").uis.builder.urlPrefix }}/?(.*)
             pathType: ImplementationSpecific
             backend:
               service:

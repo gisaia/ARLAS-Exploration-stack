@@ -13,14 +13,14 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /aproc/processes
+            value: {{ (get .Values "aias-services").services.aproc.service.urlPrefix }}/processes
       backendRefs:
         - name: {{ (get .Values "aias-services").services.aproc.service.serviceName }}
           port: {{ (get .Values "aias-services").services.servicePort }}
     - matches:
         - path:
             type: PathPrefix
-            value: /aproc/jobs
+            value: {{ (get .Values "aias-services").services.aproc.service.urlPrefix }}/jobs
       backendRefs:
         - name: {{ (get .Values "aias-services").services.aproc.service.serviceName }}
           port: {{ (get .Values "aias-services").services.servicePort }}

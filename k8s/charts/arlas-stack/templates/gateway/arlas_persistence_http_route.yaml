@@ -13,7 +13,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /persist/
+            value: {{ (get .Values "arlas-services").services.persistence.urlPrefix }}/
       backendRefs:
         - name: {{ (get .Values "arlas-services").services.persistence.serviceName }}
           port: {{ (get .Values "arlas-services").services.servicePort }}

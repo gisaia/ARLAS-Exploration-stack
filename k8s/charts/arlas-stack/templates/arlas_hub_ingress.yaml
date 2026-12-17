@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /hub/?(.*)
+          - path: {{ (get .Values "arlas-uis").uis.hub.urlPrefix }}/?(.*)
             pathType: ImplementationSpecific
             backend:
               service:

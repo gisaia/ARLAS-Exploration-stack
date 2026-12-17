@@ -17,7 +17,7 @@ spec:
     - host: {{ .Values.global.dnsDomain }}
       http:
         paths:
-          - path: /airs/collections
+          - path: {{ (get .Values "aias-services").services.airs.urlPrefix }}/collections
             pathType: Prefix
             backend:
               service:

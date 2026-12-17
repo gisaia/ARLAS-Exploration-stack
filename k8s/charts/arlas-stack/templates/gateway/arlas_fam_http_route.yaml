@@ -13,10 +13,10 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /fam/
+            value: {{ (get .Values "aias-services").services.fam.urlPrefix }}/
         - path:
             type: Exact
-            value: /fam/files/
+            value: {{ (get .Values "aias-services").services.fam.urlPrefix }}/files/
       backendRefs:
         - name: {{ (get .Values "aias-services").services.fam.serviceName }}
           port: {{ (get .Values "aias-services").services.servicePort }}

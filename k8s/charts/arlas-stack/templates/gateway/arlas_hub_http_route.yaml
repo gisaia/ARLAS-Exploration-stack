@@ -13,18 +13,18 @@ spec:
     - matches:
         - path:
             type: Exact
-            value: /hub
+            value: {{ (get .Values "arlas-uis").uis.hub.urlPrefix }}
       filters:
         - type: RequestRedirect
           requestRedirect:
             statusCode: 301
             path:
               type: ReplaceFullPath
-              replaceFullPath: /hub/
+              replaceFullPath: {{ (get .Values "arlas-uis").uis.hub.urlPrefix }}/
     - matches:
         - path:
             type: PathPrefix
-            value: /hub/
+            value: {{ (get .Values "arlas-uis").uis.hub.urlPrefix }}/
       filters:
         - type: URLRewrite
           urlRewrite:

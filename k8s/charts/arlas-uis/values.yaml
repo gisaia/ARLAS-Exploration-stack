@@ -80,7 +80,7 @@ uis:
     enabled: true
     serviceName: arlas-builder
     image: gisaia/arlas-wui-builder:29.0.0
-    urlPrefix: /builder/
+    urlPrefix: /builder
     tabName: ARLAS Studio
     aboutConfigMapName: arlas-builder-default-about-configmap
     allowExternalNodeConfiguration: true
