@@ -34,18 +34,18 @@ spec:
               protocol: TCP
           startupProbe:
             httpGet:
-              path: /admin/healthcheck
+              path: {{ .Values.services.permissions.urlAdminPrefix }}/admin/healthcheck
               port: http
             periodSeconds: {{ .Values.services.permissions.startupProbe.periodSeconds | default 5 }}
             failureThreshold: {{ .Values.services.permissions.startupProbe.failureThreshold | default 36 }}
             timeoutSeconds: 3
           livenessProbe:
             httpGet:
-              path: /admin/healthcheck
+              path: {{ .Values.services.permissions.urlAdminPrefix }}/admin/healthcheck
               port: http
           readinessProbe:
             httpGet:
-              path: /admin/healthcheck
+              path: {{ .Values.services.permissions.urlAdminPrefix }}/admin/healthcheck
               port: http
           env:
             # ENDPOINT CONFIGURATION
@@ -53,6 +53,8 @@ spec:
               value: /
             - name: ARLAS_PERMISSIONS_PREFIX
               value: {{ .Values.services.permissions.urlPrefix | quote }}
+            - name: ARLAS_PERMISSIONS_ADMIN_PATH
+              value: {{ .Values.services.permissions.urlAdminPrefix }}/admin
             - name: ARLAS_PERMISSIONS_BASE_URI
               value: "https://{{ .Values.dnsDomain }}{{ .Values.services.permissions.urlPrefix }}/"
             - name: ARLAS_PERMISSIONS_PORT
