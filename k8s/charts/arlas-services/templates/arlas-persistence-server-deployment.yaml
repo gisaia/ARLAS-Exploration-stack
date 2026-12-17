@@ -84,7 +84,6 @@ spec:
             {{- include "arlasServices.keycloakEnv" . | nindent 12 }}
             {{- include "arlasServices.cacheEnv" . | nindent 12 }}
             {{- include "arlasServices.loggingEnv" . | nindent 12 }}
-            {{- include "arlasServices.elasticEnv" . | nindent 12 }}
 
             {{- if .Values.services.persistence.otel }}
             - name: OTEL_SERVICE_NAME

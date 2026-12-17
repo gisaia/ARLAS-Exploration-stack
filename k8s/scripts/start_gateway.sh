@@ -43,4 +43,4 @@ elastic.instances.app.kibana.ingress.enabled=false,\
 elastic.instances.logs.kibana.ingress.enabled=false,\
 keycloak.ingress.enabled=false"
 
-./k8s/scripts/start.sh  --set "$INGRESS_PARAMS" --set "$GATEWAY_PARAMS"
+./k8s/scripts/start.sh  --set "$INGRESS_PARAMS" --set "$GATEWAY_PARAMS" --set arlas-services.elastic.ignoreCerts=true

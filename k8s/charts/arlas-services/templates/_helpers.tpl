@@ -54,6 +54,8 @@
   value: {{ .Values.elastic.sniffing | quote }}
 - name: ARLAS_ELASTIC_ENABLE_SSL
   value: {{ .Values.elastic.ssl.enabled | quote }}
+- name: ARLAS_ELASTIC_IGNORE_CERTS
+  value: {{ .Values.elastic.ignoreCerts | quote }}
 {{- end }}
 
 {{- define "arlasServices.otel" -}}

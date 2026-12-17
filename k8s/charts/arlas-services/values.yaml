@@ -162,6 +162,7 @@ elastic:
   ssl:
     enabled: true
   nodes: elasticsearch:9200
+  ignoreCerts: false
 
 otel:
   # -- OTLP endpoint
